@@ -10,46 +10,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Debug Secrets
+      - name: DEBUG VERSION 12345
         run: |
-          echo "Cek secret..."
-
-          if [ -z "${{ secrets.SSH_HOST }}" ]; then
-            echo "❌ SSH_HOST KOSONG"
-          else
-            echo "✅ SSH_HOST ADA"
-          fi
-
-          if [ -z "${{ secrets.SSH_USER }}" ]; then
-            echo "❌ SSH_USER KOSONG"
-          else
-            echo "✅ SSH_USER ADA"
-          fi
-
-          if [ -z "${{ secrets.SSH_KEY }}" ]; then
-            echo "❌ SSH_KEY KOSONG"
-          else
-            echo "✅ SSH_KEY ADA"
-          fi
+          echo "WORKFLOW BARU"
+          exit 1
 
       - name: Eksekusi Perintah Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: 202.10.44.10
+          host: "202.10.44.10"
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: 22
           script: |
-            whoami
-            hostname
-
-            cd /var/www/pt-asn.co.id
-
             pwd
-            git status
-
-            git pull origin main
-
-            composer install --no-dev --optimize-autoloader
-
-            php spark migrate --force
