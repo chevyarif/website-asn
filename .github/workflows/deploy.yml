@@ -13,7 +13,9 @@ jobs:
       - name: DEBUG VERSION 12345
         run: |
           echo "WORKFLOW BARU"
-          exit 1
+          echo "Runner: $(hostname)"
+          echo "Tanggal: $(date)"
+          echo "DEBUG BERHASIL"
 
       - name: Eksekusi Perintah Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -23,4 +25,8 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: 22
           script: |
-            pwd
+            echo "SSH BERHASIL"
+            echo "User: $(whoami)"
+            echo "Server: $(hostname)"
+            echo "Directory: $(pwd)"
+            echo "Tanggal: $(date)"
