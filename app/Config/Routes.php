@@ -10,6 +10,8 @@ $routes->get('/tentang-kami', 'Home::about');
 $routes->get('/produk-layanan', 'Home::products');
 $routes->get('/kontak', 'Home::contact');
 $routes->get('/gallery', 'Home::gallery');
+$routes->get('/blog', 'Home::blog');
+$routes->get('/blog/(:segment)', 'Home::blogDetail/$1');
 $routes->get('/blog-detail', 'Home::blogDetail');
 $routes->group('api/admin', static function ($routes) {
     // Authentication Login

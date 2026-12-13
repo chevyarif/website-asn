@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="assets/style.css">
 </head>
 
-<body><?php include __DIR__ . '/layout/header.php'; ?><main>
+<body>
+    <?php include __DIR__ . '/layout/header.php'; ?>
+    <main>
         <section class="page-banner">
             <div class="container"><span class="eyebrow light">MENGENAL KAMI</span>
                 <h1>Tentang Kami</h1>
